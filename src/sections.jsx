@@ -171,7 +171,7 @@ export function Galeria() {
           {GALERIA.map((g, i) => g.texto ? (
             <div key={i} className="bloque">{g.texto}</div>
           ) : (
-            <div key={i} className={g.grande ? 'grande' : ''}>
+            <div key={i} className={[g.grande && 'grande', g.ancho && 'ancho'].filter(Boolean).join(' ')}>
               <img src={g.src} alt={g.alt} loading="lazy" style={{ objectPosition: g.pos }} />
               {g.etiqueta && <div className="etiqueta">{g.etiqueta}</div>}
             </div>

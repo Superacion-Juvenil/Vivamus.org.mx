@@ -61,11 +61,11 @@ export const KIT = [
 export const GALERIA = [
   { src: '/img/luchador.jpg', alt: 'Corredor con máscara de luchador azul sonriendo', pos: '45% 20%', etiqueta: 'Aquí todos son bienvenidos', grande: true },
   { src: '/img/amigas.jpg', alt: 'Dos jóvenes caminando y riendo bajo la lluvia', pos: 'center 25%' },
-  { src: '/img/paz.jpg', alt: 'Corredora haciendo la señal de paz', pos: 'center 20%' },
-  { src: '/img/pareja.jpg', alt: 'Pareja de corredores sonriendo a la cámara', pos: 'center 20%' },
+  { src: '/img/paz.jpg', alt: 'Corredora sonriente con su número 3033', pos: 'center 20%' },
+  { src: '/img/pareja.jpg', alt: 'Dos jóvenes caminando y riendo en la ruta', pos: 'center 30%', ancho: true },
   { texto: 'Porras en todo el recorrido' },
-  { src: '/img/anye.jpg', alt: 'Corredora sonriente con su número 3033', pos: 'center 20%' },
-  { src: '/img/meli.jpg', alt: 'Dos jóvenes caminando y riendo en la ruta', pos: 'center 25%' },
+  { src: '/img/anye.jpg', alt: 'Pareja de corredores sonriendo a la cámara', pos: 'center 20%' },
+  { src: '/img/senal-paz.jpg', alt: 'Corredora haciendo la señal de paz', pos: 'center 20%' },
 ];
 
 export const FAQS = [
