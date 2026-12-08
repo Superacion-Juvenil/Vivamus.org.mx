@@ -163,6 +163,18 @@ img { display: block; max-width: 100%; }
 .video__portada:hover .video__play { transform: translate(-50%, -50%) scale(1.08); }
 .video__etiqueta { position: absolute; left: 20px; bottom: 18px; color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
 
+/* Fotos de La carrera y Con causa */
+.carrera__cabeza { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
+@media (min-width: 900px) { .carrera__cabeza { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+.carrera__foto, .causa__foto { position: relative; margin: 0; border-radius: 24px; overflow: hidden; }
+.carrera__foto { box-shadow: 12px 12px 0 0 var(--naranja); }
+.carrera__foto img { width: 100%; height: 300px; object-fit: cover; object-position: center 30%; }
+.causa__foto { margin-top: 10px; box-shadow: 12px 12px 0 0 var(--verde); }
+.causa__foto img { width: 100%; height: 280px; object-fit: cover; object-position: 50% 25%; }
+.carrera__foto figcaption, .causa__foto figcaption { position: absolute; left: 16px; bottom: 16px; background: var(--noche); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 1px; padding: 8px 14px; border-radius: 999px; }
+.causa__foto figcaption { background: var(--verde); color: var(--noche); }
+@media (max-width: 640px) { .carrera__foto img { height: 240px; } .causa__foto img { height: 240px; } }
+
 /* Precios */
 .precios { border-top: 1px solid var(--noche-3); padding-top: 44px; display: flex; flex-direction: column; gap: 28px; }
 .precios__cabeza { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }

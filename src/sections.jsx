@@ -186,12 +186,18 @@ export function Carrera() {
   return (
     <section className="oscuro">
       <div className="wrap section stack" style={{ gap: 36 }}>
-        <div className="stack" style={{ gap: 12, maxWidth: 640 }}>
-          <div className="eyebrow eyebrow--verde">La carrera</div>
-          <h2 className="titulo">Elige tu distancia</h2>
-          <p className="texto" style={{ fontSize: 17, color: 'var(--texto-claro)' }}>
-            {EVENTO.fechaLarga}. Salida y meta en {EVENTO.direccionSalida}, con recorrido por el {EVENTO.recorrido}. Medalla para todos los que crucen la meta.
-          </p>
+        <div className="carrera__cabeza">
+          <div className="stack" style={{ gap: 12 }}>
+            <div className="eyebrow eyebrow--verde">La carrera</div>
+            <h2 className="titulo">Elige tu distancia</h2>
+            <p className="texto" style={{ fontSize: 17, color: 'var(--texto-claro)' }}>
+              {EVENTO.fechaLarga}. Salida y meta en {EVENTO.direccionSalida}, con recorrido por el {EVENTO.recorrido}. Medalla para todos los que crucen la meta.
+            </p>
+          </div>
+          <figure className="carrera__foto">
+            <img src="/img/voluntarios-naranja.jpg" alt="Tres jóvenes del equipo Vivamus sonriendo con playera naranja de la carrera" loading="lazy" />
+            <figcaption>Te esperamos en la salida</figcaption>
+          </figure>
         </div>
         <div className="distancias">
           <div className="distancia">
@@ -295,6 +301,10 @@ export function ConCausa() {
             <BotonInscripcion texto={`Inscríbete con causa · ${PRECIOS.conCausa}`} textoPronto="Con causa · Próximamente" />
             <a href={LINKS.superacionJuvenil} {...EXT} className="btn btn--borde">Conoce la causa</a>
           </div>
+          <figure className="causa__foto">
+            <img src="/img/corredor-con-causa.jpg" alt="Corredor sonriente con playera blanca de Corredor con Causa y número 521" loading="lazy" />
+            <figcaption>Corredor con causa</figcaption>
+          </figure>
         </div>
         <div className="tabla" style={{ flexBasis: 480 }}>
           <div className="tabla__fila tabla__cabeza">
