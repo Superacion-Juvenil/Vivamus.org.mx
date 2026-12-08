@@ -220,11 +220,39 @@ export function Carrera() {
           <div className="info"><b>TU KIT INCLUYE</b><p>Playera oficial, número de corredor, banner «Yo corro por…» y chip desechable</p></div>
           <div className="info"><b>AL CRUZAR LA META</b><p>Medalla conmemorativa y kit de recuperación para todos</p></div>
         </div>
-        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, color: 'var(--texto-claro)' }}>
-          Inscripción regular {PRECIOS.regular} hasta el {PRECIOS.fechaLimiteRegular}; después, extemporánea {PRECIOS.extemporanea} hasta el cierre o agotar lugares.{' '}
-          {!EVENTO.inscripcionesAbiertas && <b style={{ color: 'var(--verde)' }}>Las inscripciones aún no están abiertas: muy pronto en asdeporte.com. </b>}
-          La inscripción en línea tiene comisión. El día de la carrera no hay inscripciones ni entrega de kits.
-        </p>
+        <div className="precios">
+          <div className="precios__cabeza">
+            <div>
+              <div className="eyebrow eyebrow--verde">Inscripciones</div>
+              <h3 className="titulo" style={{ fontSize: 'clamp(30px, 3.4vw, 44px)', marginTop: 10 }}>¡Participa con nosotros!</h3>
+            </div>
+            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5, color: 'var(--texto-claro)', maxWidth: 420 }}>
+              {EVENTO.inscripcionesAbiertas ? 'Inscríbete en asdeporte.com.' : 'Las inscripciones abren muy pronto en asdeporte.com.'} Mismo precio para 5K y 10K.
+            </p>
+          </div>
+          <div className="precios__grid">
+            <div className="precio">
+              <div className="precio__tipo">Regular</div>
+              <div className="precio__monto">{PRECIOS.regular}<small>MXN</small></div>
+              <div className="precio__nota">{PRECIOS.regularHasta}</div>
+            </div>
+            <div className="precio precio--extemp">
+              <div className="precio__tipo">Extemporánea</div>
+              <div className="precio__monto">{PRECIOS.extemporanea}<small>MXN</small></div>
+              <div className="precio__nota">{PRECIOS.extemporaneaDesde}</div>
+            </div>
+            <div className="precio precio--causa">
+              <span className="precio__sello">Más impacto</span>
+              <div className="precio__tipo">Corredor con causa</div>
+              <div className="precio__monto">{PRECIOS.conCausa}<small>MXN</small></div>
+              <div className="precio__nota">{PRECIOS.conCausaHasta} · incluye playera edición limitada y zona exclusiva</div>
+            </div>
+          </div>
+          <div className="precios__pie">
+            <BotonInscripcion texto="¡Inscríbete aquí!" textoPronto="Inscripciones próximamente" className="btn btn--naranja btn--lg" />
+            <span>+ comisión por inscripción en línea · El día de la carrera no hay inscripciones ni entrega de kits.</span>
+          </div>
+        </div>
       </div>
     </section>
   );

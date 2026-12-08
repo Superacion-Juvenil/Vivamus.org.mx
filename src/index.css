@@ -163,6 +163,22 @@ img { display: block; max-width: 100%; }
 .video__portada:hover .video__play { transform: translate(-50%, -50%) scale(1.08); }
 .video__etiqueta { position: absolute; left: 20px; bottom: 18px; color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
 
+/* Precios */
+.precios { border-top: 1px solid var(--noche-3); padding-top: 44px; display: flex; flex-direction: column; gap: 28px; }
+.precios__cabeza { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+.precios__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; align-items: stretch; }
+.precio { position: relative; border-radius: 24px; padding: 28px 26px; display: flex; flex-direction: column; gap: 6px; background: #fff; color: var(--noche); }
+.precio__tipo { font-size: 15px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.precio__monto { font-size: clamp(44px, 5vw, 60px); line-height: 1.05; font-weight: 800; font-style: italic; letter-spacing: -2px; display: flex; align-items: baseline; gap: 8px; }
+.precio__monto small { font-size: 15px; font-style: normal; letter-spacing: 1px; font-weight: 700; opacity: .7; }
+.precio__nota { font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--grafito); }
+.precio--extemp { background: transparent; color: #fff; border: 2px solid var(--azul); }
+.precio--extemp .precio__nota { color: var(--texto-claro); }
+.precio--causa { background: var(--verde); box-shadow: 10px 10px 0 0 var(--naranja); }
+.precio--causa .precio__nota { color: var(--noche); }
+.precio__sello { position: absolute; top: -13px; right: 20px; background: var(--naranja); color: var(--noche); font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+.precios__pie { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--texto-claro); }
+
 /* Tabla con causa */
 .tabla { border: 2px solid #DCE5D0; border-radius: 24px; overflow: hidden; }
 .tabla__fila { display: grid; grid-template-columns: minmax(0, 1fr) 110px 110px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--linea); font-size: 16px; font-weight: 600; }

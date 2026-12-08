@@ -17,8 +17,11 @@ export const EVENTO = {
 export const PRECIOS = {
   regular: '$400',
   extemporanea: '$450',
-  conCausa: '$900',
-  fechaLimiteRegular: '1 de octubre',
+  conCausa: '$1,000',
+  // Regular hasta un día antes de que empiece la extemporánea (un mes antes de la carrera).
+  regularHasta: 'Hasta el 30 de septiembre',
+  extemporaneaDesde: 'Desde el 1 de octubre hasta agotar lugares',
+  conCausaHasta: 'Hasta agotar lugares',
 };
 
 export const LINKS = {
@@ -70,7 +73,7 @@ export const GALERIA = [
 
 export const FAQS = [
   { q: '¿Cuándo y dónde es la carrera?', a: 'El domingo 31 de octubre de 2027 en Plaza Zaragoza (Zaragoza y Ocampo, Centro, Monterrey). El 10K sale a las 7:00 a. m. y el 5K a las 7:20 a. m., por el circuito Vía Deportiva.' },
-  { q: '¿Cuánto cuesta y dónde me inscribo?', a: 'Las inscripciones todavía no están abiertas; las anunciaremos en Instagram (@carrera_vivamus) y aquí. Serán en asdeporte.com. Corredor general: $400 en precio regular y $450 en extemporánea. Corredor con causa: $900. La inscripción en línea tiene comisión. El día de la carrera no hay inscripciones.' },
+  { q: '¿Cuánto cuesta y dónde me inscribo?', a: 'Las inscripciones todavía no están abiertas; las anunciaremos en Instagram (@carrera_vivamus) y aquí. Serán en asdeporte.com. Corredor general: $400 en precio regular (hasta el 30 de septiembre) y $450 en extemporánea (desde el 1 de octubre). Corredor con causa: $1,000. La inscripción en línea tiene comisión. El día de la carrera no hay inscripciones.' },
   { q: '¿Cuándo y dónde recojo mi kit?', a: 'El sábado 30 de octubre de 2027, de 9:00 a. m. a 4:00 p. m., en la Explanada del Palacio Municipal, Centro. Quien no recoja su kit en el día, lugar y hora indicados pierde los derechos de su inscripción.' },
   { q: '¿Puede correr toda la familia?', a: 'Sí, es una carrera familiar. Los niños en carriola pueden participar sin número de corredor, pero no reciben playera ni medalla. Por seguridad no se permiten patines ni bicicletas en el recorrido.' },
   { q: '¿Qué premiación hay?', a: 'Todos los que crucen la meta dentro del tiempo límite reciben medalla conmemorativa. En 10K y 5K hay trofeo para los tres primeros lugares generales, varonil y femenil, según el Tiempo Oficial. No hay premios en efectivo. Los trofeos no recogidos se pueden reclamar en Superación Juvenil hasta 15 días hábiles después.' },
