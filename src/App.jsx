@@ -93,17 +93,17 @@ function App() {
               <div style={{ lineHeight: 1.5 }}>Una carrera familiar para promover los valores. Una carrera de <b style={{ color: '#fff' }}>Superación Juvenil ABP</b>.</div>
             </div>
             <div className="footer__col">
-              <b>EXPLORA</b>
+              <div className="footer__titulo">EXPLORA</div>
               {TABS.map((t) => <a key={t.id} href={`#${t.id}`} onClick={ir(t.id)}>{t.nombre}</a>)}
             </div>
             <div className="footer__col">
-              <b>CONTACTO</b>
+              <div className="footer__titulo">CONTACTO</div>
               <a href={`mailto:${CONTACTO.correo}`}>{CONTACTO.correo}</a>
               <a href={CONTACTO.telefonoLink}>{CONTACTO.telefono}</a>
               <a href={LINKS.sitio} {...EXT}>vivamus.org.mx</a>
             </div>
             <div className="footer__col">
-              <b>SÍGUENOS</b>
+              <div className="footer__titulo">SÍGUENOS</div>
               <a href={LINKS.instagram} {...EXT}>Instagram · {CONTACTO.instagram}</a>
               <a href={LINKS.superacionJuvenil} {...EXT}>superacionjuvenil.org</a>
             </div>

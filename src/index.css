@@ -164,6 +164,11 @@ img { display: block; max-width: 100%; }
 .tabla__cabeza { background: var(--verde-claro); align-items: end; padding: 18px; border-top: 0; }
 .tabla__plan { text-align: center; font-size: 14px; font-weight: 800; line-height: 1.2; flex-direction: column; }
 .tabla__plan em { font-size: 22px; }
+@media (max-width: 560px) {
+  .tabla__fila { grid-template-columns: minmax(0, 1fr) 72px 84px; padding: 12px 14px; font-size: 15px; }
+  .tabla__cabeza { padding: 14px; }
+  .tabla__plan em { font-size: 18px; }
+}
 .tabla__plan--causa { background: var(--verde); border-radius: 12px; padding: 8px 4px; }
 
 /* Etiquetas */
@@ -196,5 +201,5 @@ img { display: block; max-width: 100%; }
 .footer__cols { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
 .footer__col { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
 .footer__col a { text-decoration: none; }
-.footer__col b { font-size: 12px; letter-spacing: 3px; color: var(--verde); }
+.footer__titulo { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--verde); }
 .footer__legal { border-top: 1px solid var(--noche-3); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
