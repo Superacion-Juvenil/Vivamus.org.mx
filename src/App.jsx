@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { EVENTO, LINKS, CONTACTO, TABS } from './content';
-import { Hero, Cifras, Video, Causa, Galeria, Carrera, ConCausa, Voluntarios, Aliados, Preguntas, Cierre } from './sections';
+import { Hero, Cifras, Video, Causa, Galeria, Carrera, Ruta, ConCausa, Voluntarios, Aliados, Preguntas, Cierre } from './sections';
 import Contacto from './Contacto';
 
 const EXT = { target: '_blank', rel: 'noopener noreferrer' };
@@ -76,7 +76,7 @@ function App() {
 
       <main>
         {tab === 'inicio' && (<><Hero ir={ir} /><Cifras /><Video /><Causa ir={ir} /><Galeria /></>)}
-        {tab === 'carrera' && <Carrera />}
+        {tab === 'carrera' && (<><Carrera /><Ruta /></>)}
         {tab === 'causa' && <ConCausa />}
         {tab === 'voluntarios' && <Voluntarios irContacto={irContacto} />}
         {tab === 'aliados' && <Aliados irContacto={irContacto} />}

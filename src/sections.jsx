@@ -230,6 +230,30 @@ export function Carrera() {
   );
 }
 
+export function Ruta() {
+  return (
+    <section style={{ background: 'var(--verde-claro)' }} aria-label="Ruta de la carrera">
+      <div className="wrap section ruta">
+        <div className="stack" style={{ gap: 16 }}>
+          <div className="eyebrow">El recorrido</div>
+          <h2 className="titulo">Corre por el corazón de Monterrey</h2>
+          <p className="texto">Salimos de Plaza Zaragoza y corremos por el {EVENTO.recorrido}, junto al río Santa Catarina. El 5K da la vuelta antes; el 10K llega hasta la altura de Parque España.</p>
+          <ul className="ruta__datos">
+            <li><span className="ruta__punto" style={{ background: 'var(--noche)' }} />Salida y meta · Calle Ignacio Zaragoza, Plaza Zaragoza Centro</li>
+            <li><span className="ruta__punto" style={{ background: '#F04E23' }} />Recorrido 5K · sale 7:20 a. m.</li>
+            <li><span className="ruta__punto" style={{ background: '#0D4EA6' }} />Recorrido 10K · sale 7:00 a. m.</li>
+            <li><span className="ruta__punto" style={{ background: 'var(--verde)' }} />Sanitarios y ambulancia en salida y meta</li>
+          </ul>
+          <a href="/img/ruta-vivamus.webp" target="_blank" rel="noopener noreferrer" className="btn btn--borde" style={{ alignSelf: 'flex-start' }}>Ver mapa en grande</a>
+        </div>
+        <a href="/img/ruta-vivamus.webp" target="_blank" rel="noopener noreferrer" className="ruta__mapa" aria-label="Abrir el mapa de la ruta en grande">
+          <img src="/img/ruta-vivamus.webp" alt="Mapa de la ruta 5K y 10K: salida y meta en Plaza Zaragoza, recorrido por Constitución y Morones Prieto junto al río Santa Catarina; el 10K llega a la altura de Parque España" loading="lazy" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 export function ConCausa() {
   return (
     <section>
@@ -283,34 +307,35 @@ export function Voluntarios({ irContacto }) {
 export function Aliados({ irContacto }) {
   return (
     <section style={{ background: 'var(--verde-bruma)' }}>
-      <div className="wrap section stack" style={{ gap: 48 }}>
-        <div className="split" style={{ gap: 40, justifyContent: 'space-between' }}>
+      <div className="wrap section stack" style={{ gap: 44 }}>
+        <div className="split" style={{ gap: 32, alignItems: 'flex-end' }}>
           <div className="stack" style={{ gap: 14 }}>
             <div className="eyebrow">Aliados</div>
             <h2 className="titulo" style={{ fontSize: 'clamp(30px, 3.6vw, 44px)', lineHeight: 1.02 }}>Gracias a Merco y a todas las marcas que corren con nosotros</h2>
-            <p className="texto" style={{ fontSize: 17 }}>Tu empresa puede ser parte de la próxima edición: playera, arco de meta, stand y presencia en redes, mientras impulsas la formación de jóvenes.</p>
-            <a href="#contacto" onClick={irContacto('patrocinio')} className="btn btn--noche" style={{ alignSelf: 'flex-start', marginTop: 6 }}>Quiero ser aliado</a>
           </div>
-          <div className="aliado-principal">
-            <div className="aliados__rotulo">PATROCINADOR PRINCIPAL</div>
-            <img src="/img/aliados/merco.png" alt="Merco Supermercado" />
+          <div className="stack" style={{ gap: 16 }}>
+            <p className="texto" style={{ fontSize: 17 }}>Tu empresa puede ser parte de la próxima edición: playera, arco de meta, stand y presencia en redes, mientras impulsas la formación de jóvenes.</p>
+            <a href="#contacto" onClick={irContacto('patrocinio')} className="btn btn--noche" style={{ alignSelf: 'flex-start' }}>Quiero ser aliado</a>
           </div>
         </div>
-        <div className="stack" style={{ gap: 20 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-            <h3 className="titulo" style={{ fontSize: 'clamp(26px, 3vw, 36px)' }}>Aliados 2026</h3>
-            <span style={{ fontSize: 14, color: 'var(--gris)', fontWeight: 600 }}>{ALIADOS.length + ALIADOS_DESTACADOS.length + 1} marcas e instituciones que hicieron posible la edición 15</span>
+        <div className="aliados-panel">
+          <div className="aliados__bloque">
+            <div className="aliados__rotulo">Patrocinador principal</div>
+            <img className="aliados__merco" src="/img/aliados/merco.png" alt="Merco Supermercado" />
           </div>
-          <ul className="aliados aliados--destacados">
-            {ALIADOS_DESTACADOS.map((a) => (
-              <li key={a.id}><img src={`/img/aliados/${a.id}.png`} alt={a.nombre} loading="lazy" /></li>
-            ))}
-          </ul>
-          <ul className="aliados">
-            {ALIADOS.map((a) => (
-              <li key={a.id}><img src={`/img/aliados/${a.id}.png`} alt={a.nombre} loading="lazy" /></li>
-            ))}
-          </ul>
+          <div className="aliados__bloque">
+            <div className="aliados__rotulo">Aliados 2026</div>
+            <ul className="aliados aliados--destacados">
+              {ALIADOS_DESTACADOS.map((a) => (
+                <li key={a.id}><img src={`/img/aliados/${a.id}.png`} alt={a.nombre} loading="lazy" /></li>
+              ))}
+            </ul>
+            <ul className="aliados">
+              {ALIADOS.map((a) => (
+                <li key={a.id}><img src={`/img/aliados/${a.id}.png`} alt={a.nombre} loading="lazy" /></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

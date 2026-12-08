@@ -182,24 +182,38 @@ img { display: block; max-width: 100%; }
 .tags span { background: var(--verde-bruma); font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; }
 
 /* Aliados */
-.aliado-principal { flex: 0 1 380px; background: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; box-sizing: border-box; }
-.aliado-principal img { width: 240px; max-width: 100%; height: 110px; object-fit: contain; }
-.aliados__rotulo { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--gris); }
-.aliados { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; --cols: 6; }
-.aliados li { flex: 0 1 calc((100% - (var(--cols) - 1) * 14px) / var(--cols)); background: #fff; border-radius: 18px; height: 120px; display: flex; align-items: center; justify-content: center; padding: 18px 22px; box-sizing: border-box; }
-.aliados img { max-width: 100%; max-height: 64px; object-fit: contain; }
-.aliados--destacados { --cols: 3; }
-.aliados--destacados li { height: 160px; }
-.aliados--destacados img { max-height: 92px; }
-@media (max-width: 1000px) { .aliados { --cols: 4; } .aliados--destacados { --cols: 3; } }
+.aliados-panel { background: #fff; border-radius: 32px; padding: 48px clamp(20px, 5vw, 64px); display: flex; flex-direction: column; }
+.aliados__bloque { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 8px 0 40px; }
+.aliados__bloque + .aliados__bloque { border-top: 1px solid var(--linea); padding-top: 40px; padding-bottom: 0; }
+.aliados__rotulo { display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--verde-profundo); }
+.aliados__rotulo::before, .aliados__rotulo::after { content: ''; width: 28px; height: 2px; background: var(--verde); }
+.aliados__merco { width: 260px; max-width: 70%; height: auto; }
+.aliados { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 36px 56px; max-width: 1000px; }
+.aliados li { display: flex; align-items: center; justify-content: center; width: 120px; height: 64px; }
+.aliados img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .2s ease; }
+.aliados li:hover img { transform: scale(1.06); }
+.aliados--destacados { gap: 40px 80px; }
+.aliados--destacados li { width: 180px; height: 96px; }
 @media (max-width: 640px) {
-  .aliados { --cols: 2; gap: 10px; }
-  .aliados li { flex-basis: calc(50% - 5px); height: 96px; padding: 14px; }
-  .aliados img { max-height: 52px; }
-  .aliados--destacados { --cols: 3; }
-  .aliados--destacados li { flex-basis: calc((100% - 20px) / 3); height: 96px; padding: 10px; }
-  .aliados--destacados img { max-height: 56px; }
+  .aliados-panel { padding: 36px 18px; border-radius: 24px; }
+  .aliados { gap: 26px 22px; }
+  .aliados li { width: 80px; height: 46px; }
+  .aliados--destacados { gap: 22px; }
+  .aliados--destacados li { width: 84px; height: 56px; }
+  .aliados__rotulo { letter-spacing: 2px; text-align: center; }
+  .aliados__rotulo::before, .aliados__rotulo::after { width: 16px; }
 }
+
+/* Ruta */
+.ruta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (min-width: 960px) { .ruta { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+.ruta__datos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; font-weight: 600; color: var(--grafito); }
+.ruta__datos li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+.ruta__punto { flex-shrink: 0; width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; }
+.ruta__mapa { display: block; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 14px 14px 0 0 var(--noche); border: 1px solid var(--linea); }
+.ruta__mapa img { width: 100%; height: auto; transition: transform .4s ease; }
+.ruta__mapa:hover img { transform: scale(1.02); }
+.ruta__mapa:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
 
 /* Preguntas */
 .faq { border: 1px solid #DCE5D0; border-radius: 16px; overflow: hidden; }
