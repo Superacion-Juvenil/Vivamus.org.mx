@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { EVENTO, PRECIOS, LINKS, CONTACTO, KIT, GALERIA, FAQS } from './content';
+import { EVENTO, PRECIOS, LINKS, CONTACTO, KIT, GALERIA, FAQS, ALIADOS, ALIADOS_DESTACADOS } from './content';
 
 const EXT = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -283,16 +283,34 @@ export function Voluntarios({ irContacto }) {
 export function Aliados({ irContacto }) {
   return (
     <section style={{ background: 'var(--verde-bruma)' }}>
-      <div className="wrap split" style={{ paddingTop: 80, paddingBottom: 80, gap: 40, justifyContent: 'space-between' }}>
-        <div className="stack" style={{ gap: 14 }}>
-          <div className="eyebrow">Aliados</div>
-          <h2 className="titulo" style={{ fontSize: 'clamp(30px, 3.6vw, 44px)', lineHeight: 1.02 }}>Gracias a Merco y a todas las marcas que corren con nosotros</h2>
-          <p className="texto" style={{ fontSize: 17 }}>Tu empresa puede ser parte de la próxima edición: playera, arco de meta, stand y presencia en redes, mientras impulsas la formación de jóvenes.</p>
-          <a href="#contacto" onClick={irContacto('patrocinio')} className="btn btn--noche" style={{ alignSelf: 'flex-start', marginTop: 6 }}>Quiero ser aliado</a>
+      <div className="wrap section stack" style={{ gap: 48 }}>
+        <div className="split" style={{ gap: 40, justifyContent: 'space-between' }}>
+          <div className="stack" style={{ gap: 14 }}>
+            <div className="eyebrow">Aliados</div>
+            <h2 className="titulo" style={{ fontSize: 'clamp(30px, 3.6vw, 44px)', lineHeight: 1.02 }}>Gracias a Merco y a todas las marcas que corren con nosotros</h2>
+            <p className="texto" style={{ fontSize: 17 }}>Tu empresa puede ser parte de la próxima edición: playera, arco de meta, stand y presencia en redes, mientras impulsas la formación de jóvenes.</p>
+            <a href="#contacto" onClick={irContacto('patrocinio')} className="btn btn--noche" style={{ alignSelf: 'flex-start', marginTop: 6 }}>Quiero ser aliado</a>
+          </div>
+          <div className="aliado-principal">
+            <div className="aliados__rotulo">PATROCINADOR PRINCIPAL</div>
+            <img src="/img/aliados/merco.png" alt="Merco Supermercado" />
+          </div>
         </div>
-        <div style={{ flex: '0 1 380px', background: '#fff', borderRadius: 24, padding: 32, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, boxSizing: 'border-box' }}>
-          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 3, color: 'var(--gris)' }}>PATROCINADOR PRINCIPAL</div>
-          <img src="/img/logo-vivamus.png" alt="Logo Carrera Vivamus Merco" style={{ width: 260, height: 130, objectFit: 'contain' }} />
+        <div className="stack" style={{ gap: 20 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+            <h3 className="titulo" style={{ fontSize: 'clamp(26px, 3vw, 36px)' }}>Aliados 2026</h3>
+            <span style={{ fontSize: 14, color: 'var(--gris)', fontWeight: 600 }}>{ALIADOS.length + ALIADOS_DESTACADOS.length + 1} marcas e instituciones que hicieron posible la edición 15</span>
+          </div>
+          <ul className="aliados aliados--destacados">
+            {ALIADOS_DESTACADOS.map((a) => (
+              <li key={a.id}><img src={`/img/aliados/${a.id}.png`} alt={a.nombre} loading="lazy" /></li>
+            ))}
+          </ul>
+          <ul className="aliados">
+            {ALIADOS.map((a) => (
+              <li key={a.id}><img src={`/img/aliados/${a.id}.png`} alt={a.nombre} loading="lazy" /></li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

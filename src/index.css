@@ -181,6 +181,26 @@ img { display: block; max-width: 100%; }
 .tags { display: flex; gap: 10px; flex-wrap: wrap; }
 .tags span { background: var(--verde-bruma); font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; }
 
+/* Aliados */
+.aliado-principal { flex: 0 1 380px; background: #fff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; box-sizing: border-box; }
+.aliado-principal img { width: 240px; max-width: 100%; height: 110px; object-fit: contain; }
+.aliados__rotulo { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--gris); }
+.aliados { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; --cols: 6; }
+.aliados li { flex: 0 1 calc((100% - (var(--cols) - 1) * 14px) / var(--cols)); background: #fff; border-radius: 18px; height: 120px; display: flex; align-items: center; justify-content: center; padding: 18px 22px; box-sizing: border-box; }
+.aliados img { max-width: 100%; max-height: 64px; object-fit: contain; }
+.aliados--destacados { --cols: 3; }
+.aliados--destacados li { height: 160px; }
+.aliados--destacados img { max-height: 92px; }
+@media (max-width: 1000px) { .aliados { --cols: 4; } .aliados--destacados { --cols: 3; } }
+@media (max-width: 640px) {
+  .aliados { --cols: 2; gap: 10px; }
+  .aliados li { flex-basis: calc(50% - 5px); height: 96px; padding: 14px; }
+  .aliados img { max-height: 52px; }
+  .aliados--destacados { --cols: 3; }
+  .aliados--destacados li { flex-basis: calc((100% - 20px) / 3); height: 96px; padding: 10px; }
+  .aliados--destacados img { max-height: 56px; }
+}
+
 /* Preguntas */
 .faq { border: 1px solid #DCE5D0; border-radius: 16px; overflow: hidden; }
 .faq button { width: 100%; background: #fff; border: 0; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: inherit; font-size: 17px; font-weight: 800; color: var(--noche); text-align: left; cursor: pointer; }

@@ -84,3 +84,31 @@ export const INTERESES = [
   { id: 'inscripciones', label: 'Inscripciones', ayuda: '¿Qué duda tienes sobre la inscripción?' },
   { id: 'otro', label: 'Otro', ayuda: 'Escribe tu mensaje.' },
 ];
+
+// Aliados de la edición 2026 (logos en public/img/aliados).
+export const ALIADOS_DESTACADOS = [
+  { id: 'nescafe', nombre: 'Nescafé' },
+  { id: 'fud', nombre: 'FUD Cuida-t+' },
+  { id: 'gamesa', nombre: 'Gamesa' },
+];
+export const ALIADOS = [
+  { id: 'nutri', nombre: 'Nutri' },
+  { id: 'mc-especias', nombre: 'Especias McCormick' },
+  { id: 'hogar', nombre: 'Hogar' },
+  { id: 'ensueno', nombre: 'Ensueño' },
+  { id: 'powerade', nombre: 'Powerade' },
+  { id: 'ciel', nombre: 'Ciel' },
+  { id: 'bafar', nombre: 'Bafar' },
+  { id: 'dolores', nombre: 'Atún Dolores' },
+  { id: 'kellogs', nombre: "Kellogg's" },
+  { id: 'volt', nombre: 'Volt' },
+  { id: 'osel', nombre: 'Pinturas Osel' },
+  { id: 'penafiel', nombre: 'Peñafiel' },
+  { id: 'boing', nombre: 'Boing!' },
+  { id: 'doters', nombre: 'Doters' },
+  { id: 'contextia', nombre: 'Contextia' },
+  { id: 'plato-express', nombre: 'Fundación Chivis by Plato Express' },
+  { id: 'sigma', nombre: 'Sigma Alimentos' },
+  { id: 'bosco', nombre: 'Parroquia Universitaria San Juan Bosco' },
+  { id: 'correcaminos', nombre: 'Club Correcaminos Monterrey' },
+];
