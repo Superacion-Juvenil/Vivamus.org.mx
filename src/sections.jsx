@@ -64,6 +64,53 @@ export function Hero({ ir }) {
   );
 }
 
+const VIDEO_ID = 'duxDrg-8f88';
+
+// Video de YouTube "ligero": muestra la portada y carga el reproductor solo al dar clic.
+export function Video() {
+  const [play, setPlay] = useState(false);
+  return (
+    <section className="oscuro" aria-label="Video de la Carrera Vivamus">
+      <Carriles variante="carriles--sm" />
+      <div className="wrap section video-sec">
+        <div className="stack" style={{ gap: 14 }}>
+          <div className="eyebrow eyebrow--verde">Vive la experiencia</div>
+          <h2 className="titulo">Así se vive la carrera más animada de México</h2>
+          <p className="texto" style={{ color: 'var(--texto-claro)', fontSize: 17 }}>Porras, familias, voluntarios y miles de playeras verdes. Dale play y siente la salida.</p>
+        </div>
+        <div className="video">
+          {play ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`}
+              title="Video de la Carrera Vivamus-Merco"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          ) : (
+            <button type="button" className="video__portada" onClick={() => setPlay(true)} aria-label="Reproducir video de la Carrera Vivamus">
+              <img
+                src={`https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`}
+                alt=""
+                loading="lazy"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (!img.dataset.fallback) { img.dataset.fallback = '1'; img.src = `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`; }
+                  else if (img.dataset.fallback === '1') { img.dataset.fallback = '2'; img.src = '/img/hero.jpg'; }
+                }}
+              />
+              <span className="video__velo" />
+              <span className="video__play" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span className="video__etiqueta">Ver video</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Cifras() {
   const cifras = [
     { n: '15', t: 'ediciones corriendo', d: 'Una tradición familiar en Monterrey', c: 'var(--verde)' },
