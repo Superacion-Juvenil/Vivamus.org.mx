@@ -16,6 +16,15 @@ function App() {
   const [tab, setTab] = useState(tabDesdeHash);
   const [interes, setInteres] = useState('voluntario');
   const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // La barra se queda fija arriba; al bajar se compacta y toma sombra.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Cada pestaña tiene su propia dirección (#carrera, #contacto…) y funciona con atrás/adelante.
   useEffect(() => {
@@ -49,7 +58,7 @@ function App() {
         </div>
       </div>
 
-      <header className="header">
+      <header className="header" data-scrolled={scrolled} data-menu={menu}>
         <div className="wrap">
           <a href="#" onClick={ir('inicio')} aria-label="Carrera Vivamus, inicio">
             <img src="/img/logo-vivamus.png" alt="Logo Carrera Vivamus Merco" style={{ width: 120, height: 60, objectFit: 'contain' }} />
