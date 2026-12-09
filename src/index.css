@@ -83,7 +83,10 @@ img { display: block; max-width: 100%; }
 /* Barra superior y encabezado */
 .topbar { background: var(--noche); color: var(--texto-claro); font-size: 13px; }
 .topbar .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 9px; padding-bottom: 9px; }
-.header { background: #fff; border-bottom: 1px solid var(--linea); position: relative; z-index: 5; }
+.header { background: rgba(255,255,255,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 50; transition: box-shadow .2s ease; }
+.header[data-scrolled='true'] { box-shadow: 0 6px 20px rgba(11, 37, 69, .10); }
+.header .wrap { transition: padding .2s ease; }
+.header[data-scrolled='true'] .wrap { padding-top: 8px; padding-bottom: 8px; }
 .header .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
 .header .wrap { flex-wrap: nowrap; max-width: 1340px; }
 .header__ctas { flex-wrap: nowrap; flex-shrink: 0; }
@@ -95,10 +98,12 @@ img { display: block; max-width: 100%; }
   .menu-btn { display: inline-flex; margin-left: auto; }
   .nav { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 0; font-size: 15px; border-top: 1px solid var(--linea); padding-top: 8px; }
   .nav[data-open='true'] { display: flex; }
-  .nav a { padding: 14px 4px; border-bottom: 1px solid var(--linea); }
-  .nav a[aria-current='page'] { border-bottom-color: var(--linea); color: var(--verde-profundo); }
-  .header__ctas { order: 4; width: 100%; flex-wrap: wrap; }
-  .nav a[aria-current='page'] { border-bottom: 1px solid var(--linea); }
+  .header .nav a { padding: 14px 4px; border-bottom: 1px solid var(--linea); }
+  .header .nav a[aria-current='page'] { border-bottom-color: var(--linea); color: var(--verde-profundo); }
+  .header__ctas { order: 4; width: 100%; flex-wrap: wrap; display: none; padding-bottom: 6px; }
+  .header[data-menu='true'] .header__ctas { display: flex; }
+  .header[data-menu='true'] .nav { max-height: calc(100vh - 160px); overflow-y: auto; }
+  .header .nav a[aria-current='page'] { border-bottom: 1px solid var(--linea); }
 }
 .nav a { text-decoration: none; padding: 6px 0; border-bottom: 3px solid transparent; }
 .nav a[aria-current='page'] { border-bottom-color: var(--verde); }
