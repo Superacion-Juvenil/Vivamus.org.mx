@@ -44,7 +44,6 @@ export function Hero({ ir }) {
     <section className="hero">
       <img className="hero__img" src="/img/hero.jpg" alt="Salida de la Carrera Vivamus en Plaza Zaragoza, cientos de corredores con playera verde" />
       <div className="hero__velo" />
-      <Carriles />
       <div className="wrap hero__contenido">
         <div className="stack" style={{ maxWidth: 620, gap: 20 }}>
           <div className="eyebrow eyebrow--verde">La carrera más animada de México</div>
